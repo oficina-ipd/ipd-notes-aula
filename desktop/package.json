@@ -1,0 +1,68 @@
+{
+  "name": "ipd-notes-desktop",
+  "productName": "ipd-notes",
+  "version": "0.3.0",
+  "private": true,
+  "description": "App de Mac e Windows do ipd-notes: abre suas notas online e guarda uma cópia em Markdown no computador.",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "abrir": "electron .",
+    "montar": "node montar.mjs"
+  },
+  "build": {
+    "appId": "br.com.iaparadonos.ipdnotes",
+    "productName": "ipd-notes",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "copia.js",
+      "offline.html",
+      "offline.js",
+      "configurar.html",
+      "varredura.js",
+      "envio.js",
+      "procurar.html",
+      "procurar.js",
+      "padrao.json",
+      "node_modules/marked/lib/marked.umd.js",
+      "node_modules/fflate/**"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "target": [
+        "dir",
+        "dmg"
+      ],
+      "identity": null,
+      "extendInfo": {
+        "NSDocumentsFolderUsageDescription": "O ipd-notes procura arquivos Markdown na pasta Documentos para você escolher quais viram notas. Nada é apagado nem alterado.",
+        "NSDesktopFolderUsageDescription": "O ipd-notes procura arquivos Markdown na Mesa para você escolher quais viram notas. Nada é apagado nem alterado.",
+        "NSDownloadsFolderUsageDescription": "O ipd-notes procura arquivos Markdown na pasta Downloads para você escolher quais viram notas. Nada é apagado nem alterado."
+      }
+    },
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.3.4",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "fflate": "^0.8.4",
+    "marked": "^17.0.6"
+  }
+}

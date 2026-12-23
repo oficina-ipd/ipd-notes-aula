@@ -1,0 +1,16 @@
+desktop
+tests
+docs
+test-results
+playwright-report
+.rascunho
+# Chaves e arquivos desta máquina nunca sobem para a Vercel (com este arquivo, ela não lê o .gitignore).
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.ipd-instalacao.json
+preparar-resultado.txt
+supabase/.temp
+.github
+.DS_Store

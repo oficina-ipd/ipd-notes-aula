@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'none'" />
+<title>ipd-notes · procurar notas no computador</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr; background: #090b0a; color: #f2f1eb; font: 16px/1.6 -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; gap: 14px; align-items: center; padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,.09); background: #161b17; box-shadow: inset 2px 0 0 #ff9859; }
+  header div { flex: 1; min-width: 0; }
+  header strong { display: block; font-size: 15px; letter-spacing: -0.01em; }
+  header strong i { color: #ff9859; font-style: normal; }
+  header small { display: block; font-size: 13px; line-height: 1.45; color: #b5b8b2; }
+  code { font: 0.92em ui-monospace, monospace; background: #111512; padding: 0.1em 0.35em; border-radius: 2px; }
+  button { height: 34px; padding: 0 14px; border: 0; border-radius: 2px; background: #52b788; color: #04130c; font: 600 14px -apple-system, "Segoe UI", sans-serif; cursor: pointer; white-space: nowrap; }
+  button:hover { background: #6fd3a3; }
+  button:disabled { background: #26302a; color: #999f98; cursor: default; }
+  button.contorno { background: none; color: #f2f1eb; border: 1px solid rgba(255,255,255,.16); font-weight: 500; }
+  button.contorno:hover { background: #161b17; }
+  button.grande { height: 46px; padding: 0 22px; font-size: 15px; }
+  button:focus-visible, input:focus-visible { outline: 2px solid #52b788; outline-offset: 2px; }
+  input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: #52b788; cursor: pointer; flex: none; }
+  main { overflow-y: auto; min-height: 0; }
+  .centro { max-width: 620px; margin: 0 auto; padding: 72px 24px; }
+  .centro h1 { font-size: 28px; line-height: 1.15; letter-spacing: -0.03em; margin: 0 0 10px; }
+  .centro h1 i { color: #ff9859; font-style: normal; }
+  .centro p { color: #b5b8b2; margin: 0 0 20px; }
+  .centro .botoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 24px; }
+  .centro .numeros { font-size: 20px; color: #f2f1eb; font-variant-numeric: tabular-nums; margin: 0 0 6px; }
+  .centro .onde { font: 12px ui-monospace, monospace; color: #999f98; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-height: 20px; margin: 0 0 20px; }
+  .barra { height: 3px; background: #1c231e; border-radius: 2px; overflow: hidden; margin: 18px 0 8px; }
+  .barra i { display: block; height: 100%; width: 0; background: #52b788; transition: width .2s; }
+  .aviso { margin: 0 0 8px; padding: 8px 12px; border-left: 2px solid #ff9859; background: #111512; color: #b5b8b2; font-size: 14px; border-radius: 0 3px 3px 0; }
+  .erro { color: #e5534b; }
+
+  #tela-resultado { max-width: 980px; margin: 0 auto; padding: 24px 24px 0; }
+  #resumo { font-size: 20px; letter-spacing: -0.02em; margin: 0 0 12px; }
+  .ferramentas { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 14px 0 12px; }
+  .ferramentas input { flex: 1; min-width: 180px; height: 34px; padding: 0 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 3px; background: #111512; color: inherit; font: inherit; font-size: 14px; outline: none; }
+  .ferramentas input:focus { border-color: #52b788; }
+  .colecao { border: 1px solid rgba(255,255,255,.09); border-radius: 4px; background: #0c0f0d; margin-bottom: 8px; }
+  .cabeca { display: flex; gap: 10px; align-items: center; padding: 10px 12px; }
+  .cabeca .abrir { flex: 1; min-width: 0; height: auto; padding: 0; background: none; color: inherit; text-align: left; font: inherit; white-space: normal; }
+  .cabeca .abrir:hover { background: none; }
+  .cabeca .nome { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 15px; font-weight: 600; }
+  .cabeca .nome::before { content: "▸"; color: #999f98; font-weight: 400; width: 10px; }
+  .colecao.aberta .cabeca .nome::before { content: "▾"; }
+  .cabeca .caminho { display: block; padding-left: 18px; font: 12px ui-monospace, monospace; color: #999f98; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cabeca .conta { font-size: 13px; color: #b5b8b2; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .etiqueta { font-size: 12px; font-weight: 500; color: #b5b8b2; border: 1px solid rgba(255,255,255,.16); border-radius: 2px; padding: 0 6px; line-height: 18px; white-space: nowrap; }
+  .etiqueta.notas { color: #63c896; border-color: rgba(82,183,136,.45); }
+  .etiqueta.atencao { border-color: rgba(255,152,89,.55); }
+  .codigo { display: flex; gap: 12px; align-items: center; margin: 16px 0 8px; padding: 12px 0 0; border-top: 1px solid rgba(255,255,255,.09); font-size: 14px; color: #b5b8b2; }
+  .codigo span { flex: 1; }
+  .arquivos { border-top: 1px solid rgba(255,255,255,.09); padding: 4px 0; }
+  .arquivo { display: flex; gap: 10px; align-items: flex-start; padding: 6px 12px 6px 38px; cursor: pointer; }
+  .arquivo:hover { background: #111512; }
+  .arquivo input { margin-top: 4px; }
+  .arquivo .texto { flex: 1; min-width: 0; }
+  .arquivo .rel { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; font-size: 14px; overflow-wrap: anywhere; }
+  .arquivo .previa { display: block; font-size: 13px; color: #999f98; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .arquivo .data { font: 12px ui-monospace, monospace; color: #999f98; white-space: nowrap; padding-top: 3px; }
+  .mais { margin: 6px 12px 8px 38px; }
+  .vazio { color: #999f98; padding: 24px 0; }
+  .rodape { position: sticky; bottom: 0; display: flex; gap: 12px; align-items: center; justify-content: flex-end; padding: 12px 0 16px; background: linear-gradient(rgba(9,11,10,0), #090b0a 30%); }
+  .rodape span { flex: 1; font-size: 13px; color: #999f98; }
+  #contagens { list-style: none; margin: 0 0 16px; padding: 0; }
+  #contagens li { padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,.09); color: #b5b8b2; }
+  #contagens b { color: #f2f1eb; font-variant-numeric: tabular-nums; }
+  #destinos { font-size: 14px; color: #b5b8b2; margin: 0 0 8px; padding: 0; list-style: none; }
+  @media (max-width: 640px) { header { flex-wrap: wrap; } .arquivo .data { display: none; } .centro { padding: 40px 20px; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <strong>Procurar notas no computador<i>.</i></strong>
+    <small>Nada é apagado nem alterado no seu computador. As notas que você escolher vão para a pasta <code>importadas/</code> do ipd-notes (dá para organizar depois).</small>
+  </div>
+  <button class="contorno" id="voltar">Voltar para as notas</button>
+</header>
+<main>
+  <section id="tela-inicio" class="centro">
+    <h1>Suas notas espalhadas, num lugar só<i>.</i></h1>
+    <p>O app procura arquivos Markdown (<code>.md</code>) na sua pasta pessoal — Documentos, Mesa, Downloads, iCloud Drive, cofres do Obsidian — e sugere quais são notas. Você confere a lista e decide o que importar.</p>
+    <p>O sistema pode pedir permissão para ler algumas pastas. Pastas de programas, bibliotecas de fotos e músicas ficam de fora.</p>
+    <p class="erro" id="erro-inicio" role="alert" hidden></p>
+    <div class="botoes"><button class="grande" id="procurar">Procurar no computador</button></div>
+  </section>
+
+  <section id="tela-varrendo" class="centro" hidden>
+    <h1>Procurando<i>…</i></h1>
+    <p class="numeros" id="andamento" role="status" aria-live="polite">0 pastas lidas · 0 notas achadas</p>
+    <p class="onde" id="onde"></p>
+    <div class="botoes"><button class="contorno" id="parar">Parar</button></div>
+  </section>
+
+  <section id="tela-resultado" hidden>
+    <h1 id="resumo"></h1>
+    <div id="avisos"></div>
+    <div class="ferramentas">
+      <input id="filtro" type="search" placeholder="Filtrar por nome, pasta ou texto…" aria-label="Filtrar a lista" />
+      <button class="contorno" id="so-sugeridas">Marcar só as sugeridas</button>
+      <button class="contorno" id="tudo">Marcar tudo</button>
+      <button class="contorno" id="limpar">Limpar</button>
+    </div>
+    <div id="lista"></div>
+    <div class="codigo" id="linha-codigo" hidden>
+      <span id="texto-codigo"></span>
+      <button class="contorno" id="mostrar-codigo" aria-expanded="false" aria-controls="lista-codigo">Mostrar</button>
+    </div>
+    <div id="lista-codigo" hidden></div>
+    <div class="rodape">
+      <span id="erro-resultado" class="erro" role="alert"></span>
+      <button class="contorno" id="de-novo">Procurar de novo</button>
+      <button class="grande" id="importar">Importar 0 notas</button>
+    </div>
+  </section>
+
+  <section id="tela-importando" class="centro" hidden>
+    <h1>Importando<i>…</i></h1>
+    <p class="numeros" id="enviando" role="status" aria-live="polite"></p>
+    <div class="barra"><i id="barra"></i></div>
+    <p class="onde" id="quanto"></p>
+    <div class="botoes"><button class="contorno" id="parar-importacao">Parar</button></div>
+  </section>
+
+  <section id="tela-resumo" class="centro" hidden>
+    <h1 id="titulo-resumo"></h1>
+    <p id="texto-resumo"></p>
+    <ul id="contagens"></ul>
+    <ul id="destinos"></ul>
+    <div id="mensagens"></div>
+    <div class="botoes">
+      <button class="grande" id="ver">Ver no ipd-notes</button>
+      <button class="contorno grande" id="voltar-lista">Voltar à lista</button>
+    </div>
+  </section>
+</main>
+<script src="procurar.js"></script>
+</body>
+</html>

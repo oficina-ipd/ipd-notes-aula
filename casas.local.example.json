@@ -1,0 +1,8 @@
+{
+  "casas": [
+    { "de": "importadas/Minha exportação/Clientes/Padaria", "para": "Projetos/Padaria" }
+  ],
+  "projetos": [
+    { "pasta": "Projetos/Padaria", "termos": ["padaria do centro"] }
+  ]
+}

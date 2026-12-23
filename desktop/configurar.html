@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'" />
+<title>ipd-notes</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #090b0a; color: #f2f1eb; font: 16px/1.6 -apple-system, "Segoe UI", sans-serif; }
+  main { width: min(460px, 90vw); }
+  h1 { font-size: 28px; letter-spacing: -0.03em; margin: 0 0 8px; }
+  h1 i { color: #ff9859; font-style: normal; }
+  p { color: #b5b8b2; margin: 0 0 20px; }
+  input { width: 100%; box-sizing: border-box; height: 46px; padding: 0 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 3px; background: #111512; color: inherit; font: inherit; outline: none; }
+  input:focus { border-color: #52b788; }
+  button { margin-top: 14px; height: 46px; padding: 0 22px; border: 0; border-radius: 2px; background: #52b788; color: #04130c; font: 600 15px -apple-system, sans-serif; cursor: pointer; }
+  button:hover { background: #6fd3a3; }
+  .erro { color: #e5534b; font-size: 14px; min-height: 22px; margin: 8px 0 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Onde estão suas notas<i>.</i></h1>
+  <p>Cole o endereço do seu ipd-notes online (por exemplo, https://ipd-notes-seu-nome.vercel.app).</p>
+  <form id="f">
+    <input id="url" type="url" placeholder="https://…" required autofocus />
+    <p class="erro" id="erro" role="alert"></p>
+    <button>Abrir minhas notas</button>
+  </form>
+</main>
+<script>
+  const campo = document.getElementById("url");
+  window.ipdNotes.config().then((c) => (campo.value = c.url || ""));
+  document.getElementById("f").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const r = await window.ipdNotes.salvarEndereco(campo.value);
+    document.getElementById("erro").textContent = r.erro || "";
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; img-src 'none'" />
+<title>ipd-notes · sem internet</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; height: 100vh; display: grid; grid-template-rows: auto 1fr; background: #090b0a; color: #f2f1eb; font: 16px/1.7 -apple-system, "Segoe UI", sans-serif; }
+  header { display: flex; gap: 12px; align-items: center; padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,.09); background: #161b17; box-shadow: inset 2px 0 0 #ff9859; font-size: 14px; color: #b5b8b2; }
+  header span { flex: 1; }
+  button { height: 34px; padding: 0 14px; border: 0; border-radius: 2px; background: #52b788; color: #04130c; font: 600 14px -apple-system, sans-serif; cursor: pointer; }
+  button.contorno { background: none; color: #f2f1eb; border: 1px solid rgba(255,255,255,.16); }
+  .corpo { display: grid; grid-template-columns: 280px 1fr; min-height: 0; }
+  nav { overflow-y: auto; border-right: 1px solid rgba(255,255,255,.09); padding: 8px; background: #0c0f0d; }
+  nav input { width: 100%; height: 34px; margin-bottom: 8px; padding: 0 10px; border: 1px solid rgba(255,255,255,.16); border-radius: 3px; background: #111512; color: inherit; font: inherit; font-size: 14px; outline: none; }
+  nav a { display: block; padding: 5px 8px; border-radius: 3px; color: #b5b8b2; text-decoration: none; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  nav a:hover, nav a.ativa { background: #161b17; color: #f2f1eb; }
+  nav small { display: block; color: #999f98; font: 12px ui-monospace, monospace; }
+  article { overflow-y: auto; padding: 40px 48px 96px; }
+  article > div { max-width: 760px; margin: 0 auto; }
+  h1.titulo { font-size: 38px; line-height: 1.12; letter-spacing: -0.045em; margin: 0 0 24px; }
+  article a { color: #63c896; }
+  code { font: 0.88em ui-monospace, monospace; background: #161b17; padding: 0.1em 0.35em; border-radius: 2px; }
+  pre { background: #111512; border: 1px solid rgba(255,255,255,.09); padding: 14px 16px; border-radius: 3px; overflow-x: auto; }
+  pre code { background: none; padding: 0; }
+  blockquote { margin: 0; padding-left: 16px; border-left: 2px solid #52b788; color: #b5b8b2; }
+  table { border-collapse: collapse; width: 100%; } th, td { border: 1px solid rgba(255,255,255,.16); padding: 6px 10px; text-align: left; }
+  .vazio { color: #999f98; }
+  .wiki { color: #63c896; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 760px) { .corpo { grid-template-columns: 1fr; } nav { max-height: 40vh; } article { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<header>
+  <span id="estado">Sem internet. Você está lendo a cópia em Markdown guardada neste computador; para editar, a conexão precisa voltar.</span>
+  <button class="contorno" id="pasta">Abrir pasta</button>
+  <button id="tentar">Tentar de novo</button>
+</header>
+<div class="corpo">
+  <nav>
+    <input id="filtro" placeholder="Filtrar notas…" aria-label="Filtrar notas" />
+    <div id="lista"></div>
+  </nav>
+  <article><div id="nota"><p class="vazio">Escolha uma nota à esquerda.</p></div></article>
+</div>
+<script src="node_modules/marked/lib/marked.umd.js"></script>
+<script src="offline.js"></script>
+</body>
+</html>

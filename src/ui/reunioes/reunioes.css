@@ -1,0 +1,738 @@
+/* Reuniões · módulo do ipd-notes, no Padrão Sinal.
+   Cores só pelas variáveis de app/globals.css. Laranja é só o ponto de "gravando".
+   Nenhum texto abaixo de 12 px. Classes próprias com o prefixo reu-. */
+
+/* ───────────── tela ───────────── */
+
+.reu-tela--soltando {
+  outline: 1px dashed var(--verde);
+  outline-offset: -12px;
+}
+
+/* Os rótulos herdados do app têm 11 px; aqui o mínimo é 12. */
+.reu-tela .cabecalho-secao__rotulo,
+.reu-tela .rotulo {
+  font-size: 12px;
+}
+
+.reu-apoio {
+  max-width: 64ch;
+  margin: 16px 0 0;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--texto-2);
+}
+
+.reu-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.reu-nota {
+  max-width: 64ch;
+  margin: 10px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--texto-3);
+}
+
+.reu-rotulo {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--texto-3);
+}
+
+.reu-modelos {
+  margin-top: 28px;
+}
+
+.reu-modelos__lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.chip.reu-chip {
+  height: 30px;
+  padding: 0 12px;
+}
+
+.reu-chip[aria-checked="true"] {
+  border-color: var(--verde);
+  background: var(--verde-fundo);
+  color: var(--verde-texto);
+}
+
+.faixa.reu-faixa {
+  margin-top: 24px;
+  border: 1px solid var(--fio);
+  border-radius: 3px;
+  line-height: 1.5;
+}
+
+.reu-vazio {
+  padding: 20px 0;
+  border-top: 1px solid var(--fio);
+}
+
+.reu-vazio p {
+  max-width: 64ch;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* ───────────── linhas da lista ───────────── */
+
+.reu-linha {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  border: 1px solid var(--fio);
+  border-radius: 3px;
+  background: var(--superficie);
+  overflow: hidden;
+}
+
+.reu-linha:hover {
+  border-color: var(--fio-forte);
+  background: var(--superficie-2);
+}
+
+.reu-linha .reu-linha__principal {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 24px;
+  row-gap: 8px;
+  align-items: baseline;
+  min-width: 0;
+  width: auto;
+  margin: 0;
+  padding: 16px 8px 16px 18px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.reu-linha .reu-linha__principal:hover,
+.reu-linha .reu-linha__principal:disabled {
+  background: transparent;
+}
+
+.reu-linha .linha::after {
+  display: none;
+}
+
+.reu-linha .linha__titulo {
+  line-height: 1.35;
+}
+
+.reu-linha .linha__quando {
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.reu-linha .reu-status,
+.reu-linha .linha__resumo {
+  white-space: normal;
+}
+
+.reu-linha .reu-status {
+  align-items: flex-start;
+}
+
+.reu-linha .girando.reu-girando,
+.reu-linha .reu-ponto {
+  margin-top: 3px;
+}
+
+.reu-linha__principal:disabled {
+  cursor: default;
+}
+
+.reu-linha__lado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  padding: 10px 8px 0 0;
+}
+
+.reu-linha__aviso {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0 18px 14px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto-2);
+}
+
+.reu-linha--esqueleto {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 16px 18px;
+}
+
+.reu-status {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+}
+
+.reu-status--erro {
+  color: var(--risco);
+}
+
+.girando.reu-girando {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.reu-barra {
+  grid-column: 1 / -1;
+  height: 3px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: var(--fio-forte);
+  overflow: hidden;
+}
+
+.reu-barra > span {
+  display: block;
+  height: 100%;
+  background: var(--verde);
+  transition: width 0.2s var(--curva);
+}
+
+.reu-andamento {
+  grid-column: 1 / -1;
+  height: 4px;
+  background: var(--fio-forte);
+  overflow: hidden;
+}
+
+.reu-andamento > span {
+  display: block;
+  height: 100%;
+  background: var(--verde);
+  position: relative;
+  overflow: hidden;
+  transition: width 0.6s var(--curva);
+}
+
+.reu-andamento > span::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+  animation: reu-brilho 1.6s ease-in-out infinite;
+}
+
+@keyframes reu-brilho {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(220%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reu-andamento > span::after {
+    animation: none;
+  }
+}
+
+.reu-erro {
+  margin: 14px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--risco);
+}
+
+/* ───────────── painel de uma reunião ───────────── */
+
+.reu-painel {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px 32px;
+  margin: 0 12px 12px;
+  padding: 20px;
+  border: 1px solid var(--fio);
+  border-radius: 3px;
+  background: var(--superficie);
+}
+
+.reu-painel__secao {
+  min-width: 0;
+}
+
+.reu-quem {
+  display: grid;
+  gap: 16px;
+}
+
+.reu-quem > .botao {
+  justify-self: start;
+}
+
+.reu-quem__pessoa {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--fio);
+  border-radius: 3px;
+}
+
+.reu-quem__pessoa > legend {
+  padding-inline: 6px;
+  font-size: 13px;
+}
+
+.reu-quem__pessoa label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+}
+
+.reu-quem__pessoa .chip-campo {
+  width: 100%;
+  max-width: 420px;
+  min-height: 40px;
+  font-size: 16px;
+}
+
+.reu-quem__amostra .reu-nota {
+  overflow-wrap: anywhere;
+}
+
+.reu-quem__pessoa > .link-seta {
+  justify-self: start;
+}
+
+.reu-nomes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.reu-nome {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  font-size: 14px;
+  color: var(--texto-2);
+}
+
+.reu-nome > span:first-child {
+  min-width: 76px;
+}
+
+.chip-campo.reu-nome__campo {
+  width: 160px;
+  height: 32px;
+  border-color: var(--fio-forte);
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
+.reu-nome__campo:focus {
+  border-color: var(--verde);
+}
+
+.reu-nome .reu-nota {
+  margin: 0;
+}
+
+/* ───────────── gravador ───────────── */
+
+.reu-opcoes {
+  display: grid;
+  gap: 8px;
+}
+
+.reu-opcao {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--fio-forte);
+  border-radius: 3px;
+  background: none;
+  text-align: left;
+  transition: border-color var(--rapido) var(--curva), background var(--rapido) var(--curva);
+}
+
+.reu-opcao:hover:not(:disabled) {
+  background: var(--superficie-2);
+}
+
+.reu-opcao[aria-checked="true"] {
+  border-color: var(--verde);
+  background: var(--verde-fundo);
+}
+
+.reu-opcao:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.reu-opcao__titulo {
+  display: block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--texto);
+}
+
+.reu-opcao__texto {
+  display: block;
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--texto-2);
+}
+
+.reu-campo {
+  margin-top: 18px;
+}
+
+/* O ponto de "gravando": o único laranja do módulo. */
+.reu-ponto {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--laranja);
+}
+
+.reu-ponto--vivo {
+  width: 12px;
+  height: 12px;
+  animation: reu-respirar 1.6s ease-in-out infinite;
+}
+
+@keyframes reu-respirar {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+.reu-cronometro {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin: 12px 0 16px;
+  font-family: var(--mono);
+  font-size: clamp(34px, 9vw, 44px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--texto);
+}
+
+.reu-nivel {
+  height: 6px;
+  margin-bottom: 16px;
+  border-radius: 2px;
+  background: var(--fio-forte);
+  overflow: hidden;
+}
+
+.reu-nivel > span {
+  display: block;
+  height: 100%;
+  background: var(--verde);
+  transition: width 0.08s linear;
+}
+
+/* ───────────── player na nota ───────────── */
+
+.reu-player {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin: 0;
+  padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px));
+  border-top: 1px solid var(--fio);
+  background: var(--superficie);
+}
+
+.reu-player--discreto {
+  padding-top: 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--texto-3);
+}
+
+.botao-icone.reu-player__tocar {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--fio-forte);
+  border-radius: 50%;
+  color: var(--texto);
+}
+
+.reu-player__tocar:hover {
+  border-color: var(--verde);
+}
+
+.reu-player__tempo {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--texto-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.reu-player__trilho {
+  flex: 1 1 140px;
+  min-width: 0;
+  height: 24px;
+  margin: 0;
+  accent-color: var(--verde);
+  cursor: pointer;
+}
+
+.reu-player__trilho:disabled {
+  cursor: default;
+}
+
+.chip.reu-player__velocidade {
+  min-width: 52px;
+  height: 32px;
+  justify-content: center;
+}
+
+.botao.reu-player__recorte {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 14px;
+}
+
+.reu-player__aviso {
+  flex: 1 1 200px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--texto-2);
+  overflow-wrap: anywhere;
+}
+
+.chip.reu-player__links-botao {
+  height: 32px;
+  font-size: 13px;
+}
+
+.reu-player__links {
+  flex-basis: 100%;
+  max-height: 30vh;
+  overflow-y: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--fio);
+}
+
+.reu-player__links p {
+  margin: 0;
+}
+
+.reu-player__lista {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reu-player__link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 13px;
+}
+
+.reu-player__link a {
+  color: var(--verde-texto);
+}
+
+.botao.reu-player__cancelar {
+  height: 28px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+/* Com o áudio na tela, os horários `hh:mm:ss` da nota são clicáveis. */
+.reu-com-audio .conteudo code {
+  cursor: pointer;
+}
+
+.reu-com-audio .conteudo pre code {
+  cursor: auto;
+}
+
+/* ───────────── página pública do recorte ───────────── */
+
+.reu-recorte {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12vh 24px 64px;
+}
+
+.reu-recorte__titulo {
+  margin: 12px 0 0;
+  font-size: clamp(26px, 5vw, 36px);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+
+.reu-recorte__fala {
+  margin: 28px 0 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--verde);
+  font-size: 19px;
+  line-height: 1.55;
+  color: var(--texto);
+}
+
+.reu-recorte__midia {
+  display: block;
+  width: 100%;
+  max-height: 60vh;
+  margin-top: 28px;
+  border-radius: 3px;
+}
+
+.reu-recorte .estado__acoes {
+  margin-top: 16px;
+}
+
+/* ───────────── celular ───────────── */
+
+@media (max-width: 760px) {
+  .reu-acoes .botao {
+    flex: 1 1 160px;
+  }
+
+  /* tela estreita: o título ocupa a linha inteira e a data desce */
+  .reu-linha .linha__titulo,
+  .reu-linha .linha__quando {
+    grid-column: 1 / -1;
+  }
+
+  .reu-painel {
+    padding: 16px;
+  }
+
+  .chip-campo.reu-nome__campo {
+    flex: 1 1 140px;
+    width: auto;
+  }
+
+  .reu-player {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
+  .reu-player__aviso {
+    flex-basis: 100%;
+  }
+
+  .reu-recorte {
+    padding: 8vh 20px 48px;
+  }
+}
+
+.reu-entrar {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 8px 0 22px;
+  padding: 16px 0 8px;
+  border-top: 1px solid var(--fio);
+  border-bottom: 1px solid var(--fio);
+}
+
+.reu-entrar__topo .reu-nota {
+  margin-top: 6px;
+}
+
+.reu-entrar__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.reu-entrar__campo {
+  flex: 1 1 240px;
+  margin: 0;
+}
+
+.reu-entrar__campo input {
+  width: 100%;
+}
+
+.reu-entrar__google {
+  align-self: flex-start;
+  text-decoration: none;
+}
+
+.reu-contas,
+.reu-agenda {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reu-conta,
+.reu-compromisso {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.reu-compromisso__titulo {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.reu-conta .reu-nota,
+.reu-compromisso .reu-nota {
+  display: block;
+}
+
+@media print {
+  .reu-player {
+    display: none !important;
+  }
+}

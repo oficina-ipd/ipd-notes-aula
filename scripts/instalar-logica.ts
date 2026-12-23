@@ -266,25 +266,46 @@ export function urlDoBanco(ref: string, senha: string): string {
   return `postgresql://postgres:${encodeURIComponent(senha)}@db.${ref}.supabase.co:5432/postgres`;
 }
 
+/**
+ * No plano Free o endereço direto (db.<ref>.supabase.co) só responde em IPv6, e muita internet de casa
+ * é só IPv4. O pooler em modo de sessão (porta 5432) responde nas duas. Devolve null se não der para montar.
+ */
+export function urlPeloPooler(corpo: unknown, uriDireta: string, ref: string): string | null {
+  let direta: URL;
+  try {
+    direta = new URL(uriDireta);
+  } catch {
+    return null;
+  }
+  if (direta.hostname !== `db.${ref}.supabase.co` || !Array.isArray(corpo)) return null;
+  const principal = corpo.find((item) => item && typeof item === "object" && (item as { database_type?: unknown }).database_type === "PRIMARY") as
+    | { db_host?: unknown }
+    | undefined;
+  const host = principal?.db_host;
+  if (typeof host !== "string" || !/^[a-z0-9-]+\.pooler\.supabase\.com$/.test(host)) return null;
+  // direta.password já vem codificada
+  return `postgresql://postgres.${ref}:${direta.password}@${host}:5432/postgres`;
+}
+
 export function urlDoProjeto(ref: string): string {
   return `https://${ref}.supabase.co`;
 }
 
 /** A variável vai no stdin do processo, nunca na lista de argumentos. */
 export function argumentosDaVariavel(nome: string, sensivel: boolean, escopo: string): string[] {
-  return ["vercel", "env", "add", nome, "production", "--yes", "--force", sensivel ? "--sensitive" : "--no-sensitive", "--scope", escopo, "--non-interactive"];
+  return ["env", "add", nome, "production", "--yes", "--force", sensivel ? "--sensitive" : "--no-sensitive", "--scope", escopo, "--non-interactive"];
 }
 
 export function argumentosDoProjeto(nome: string, escopo: string): string[] {
-  return ["vercel", "project", "create", nome, "--scope", escopo, "--non-interactive"];
+  return ["project", "create", nome, "--scope", escopo, "--non-interactive"];
 }
 
 export function argumentosDoLink(nome: string, escopo: string): string[] {
-  return ["vercel", "link", "--yes", "--project", nome, "--scope", escopo, "--non-interactive"];
+  return ["link", "--yes", "--project", nome, "--scope", escopo, "--non-interactive"];
 }
 
 export function argumentosDoDeploy(escopo: string): string[] {
-  return ["vercel", "deploy", "--prod", "--yes", "--scope", escopo, "--non-interactive"];
+  return ["deploy", "--prod", "--yes", "--scope", escopo, "--non-interactive"];
 }
 
 export function emailValido(valor: string): boolean {
@@ -482,8 +503,14 @@ export async function instalar(deps: DepsInstalacao): Promise<{ endereco: string
       env = definirNoEnv(env, { IPD_NOTES_EMAILS: email });
       deps.gravarEnv(env);
     }
-    const uri = lerValor(deps.lerEnv(), "SUPABASE_DB_URL");
+    let uri = lerValor(deps.lerEnv(), "SUPABASE_DB_URL");
     if (!uri) throw new Error("Falta o endereço do banco no .env. Rode de novo; o projeto não será criado outra vez.");
+    const pooler = await deps.api("GET", `/v1/projects/${ref}/config/database/pooler`);
+    const peloPooler = pooler.status < 400 ? urlPeloPooler(pooler.corpo, uri, ref) : null;
+    if (peloPooler) {
+      uri = peloPooler;
+      deps.gravarEnv(definirNoEnv(deps.lerEnv(), { SUPABASE_DB_URL: uri }));
+    }
     await deps.migrar(uri);
 
     await deps.vercelLogin();

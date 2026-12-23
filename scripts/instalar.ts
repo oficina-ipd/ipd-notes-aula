@@ -166,9 +166,23 @@ async function api(metodo: string, caminho: string, corpo?: unknown) {
   }
 }
 
+/** Projeto recém-criado: o pooler pode levar alguns segundos para conhecer o banco. */
+async function conectar(uri: string): Promise<pg.Client> {
+  for (let tentativa = 1; ; tentativa++) {
+    const cliente = new pg.Client({ connectionString: uri, ssl: sslDoBanco(), connectionTimeoutMillis: 15_000 });
+    try {
+      await cliente.connect();
+      return cliente;
+    } catch (erro) {
+      await cliente.end().catch(() => {});
+      if (tentativa >= 6) throw erro;
+      await new Promise((resolve) => setTimeout(resolve, 5_000));
+    }
+  }
+}
+
 async function migrar(uri: string) {
-  const cliente = new pg.Client({ connectionString: uri, ssl: sslDoBanco() });
-  await cliente.connect();
+  const cliente = await conectar(uri);
   try {
     await cliente.query(
       `create table if not exists public.ipd_notes_migracoes (

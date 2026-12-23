@@ -252,7 +252,7 @@ Cadastre na Vercel as chaves que quiser usar. Sem elas, o resto funciona igual.
 | `APP_URL` | O endereço do seu site (ex.: `https://seu-site.vercel.app`) |
 | `RECALL_API_KEY` | Anotador que entra no Meet, Zoom ou Teams. Região em `RECALL_REGIAO` (padrão `us-east-1`) |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Leitura da agenda, até duas contas. URI de redirecionamento: `{APP_URL}/api/reunioes/google/voltar` |
-| `IPD_NOTES_PERGUNTAR` | `desligado` tira o **Perguntar às notas** deste servidor. Vazio = ligado (a resposta com IA usa a `ANTHROPIC_API_KEY`) |
+| `IPD_NOTES_PERGUNTAR` | `desligado` tira o **Perguntar às notas** deste servidor. Vazio = ligado (a resposta com IA usa a `ANTHROPIC_API_KEY` ou o serviço de `RESUMO_API_URL`, como o OpenRouter) |
 | `IPD_NOTES_COFRE_CHAVE` | Cifra o refresh token do Google. Se vazio, usa `SUPABASE_SECRET_KEY` |
 
 O que sai do seu ambiente: no **Organizar**, só o título, as tags e a primeira linha de cada nota vão para a Anthropic. Nas **Reuniões**, o áudio vai para a AssemblyAI e a transcrição para a Anthropic. Quando você envia o **anotador**, o link da chamada vai para a Recall.ai, que devolve as falas; a agenda Google é lida só das contas que você conectou. No **Perguntar às notas**, só os trechos que aparecem na tela (até 12), os títulos e a pergunta vão para a IA configurada, e só depois do seu OK. Com `RESUMO_PROVEDOR=openai`, o que iria para a Anthropic vai para o serviço de `RESUMO_API_URL` (o OpenRouter repassa ao dono do modelo). Tudo com a chave no servidor e só quando você usa o recurso.

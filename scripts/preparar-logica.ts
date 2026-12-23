@@ -260,6 +260,9 @@ export function comandosSql(texto: string): string[] {
 }
 
 export function enderecoPublicado(saida: string): string | null {
+  // com --non-interactive a Vercel responde em JSON: { status, deployment: { url, productionUrl } }
+  const json = saida.match(/"productionUrl"\s*:\s*"(https:\/\/[^"\s]+)"/);
+  if (json) return json[1];
   const alias = saida.match(/Aliased\s+(https:\/\/\S+)/);
   if (alias) return alias[1];
   const producao = saida.match(/Production\s+(https:\/\/\S+)/);

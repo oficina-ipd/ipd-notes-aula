@@ -51,6 +51,13 @@ describe("preparar o site de um membro", () => {
     expect(enderecoPublicado(saida)).toBe("https://ipd-notes-membro.vercel.app");
   });
 
+  it("lê o endereço no JSON que a Vercel devolve sem terminal", () => {
+    const resposta = (productionUrl: string | null) =>
+      JSON.stringify({ status: "ok", deployment: { url: "https://ipd-notes-abc123.vercel.app", productionUrl, target: "production" } }, null, 2);
+    expect(enderecoPublicado(resposta("https://ipd-notes-membro.vercel.app"))).toBe("https://ipd-notes-membro.vercel.app");
+    expect(enderecoPublicado(resposta(null))).toBeNull();
+  });
+
   it("esconde segredo se a ferramenta devolver o valor", () => {
     expect(esconderSegredos("falhou segredo-bem-longo", ["segredo-bem-longo"])).toBe("falhou •••");
   });

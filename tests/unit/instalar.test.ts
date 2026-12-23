@@ -14,6 +14,11 @@ import {
   MENSAGEM_SEM_TERMINAL,
   novaSenhaDoBanco,
   type DepsInstalacao,
+  argumentosDoDeploy,
+  argumentosDoLink,
+  argumentosDoProjeto,
+  urlDoBanco,
+  urlPeloPooler,
   type EstadoInstalacao,
 } from "../../scripts/instalar-logica";
 
@@ -37,7 +42,9 @@ function cenario(opcoes: {
   org?: string | null;
   escopo?: string | null;
   times?: { slug: string; name: string }[];
+  pooler?: { status: number; corpo: unknown };
 } = {}) {
+  const migradas: string[] = [];
   const posts: { caminho: string; corpo: unknown }[] = [];
   const saida: string[] = [];
   const argv: string[][] = [];
@@ -106,10 +113,13 @@ function cenario(opcoes: {
         const tipo = (corpo as { type?: string } | undefined)?.type;
         return { status: 201, corpo: { type: tipo, name: "default", api_key: tipo === "secret" ? SECRETA : PUBLICA } };
       }
+      if (caminho === "/v1/projects/abc123/config/database/pooler") return opcoes.pooler ?? { status: 404, corpo: {} };
       if (caminho.includes("/config/auth")) return { status: 200, corpo: {} };
       return { status: 404, corpo: { vazou: SENHA } };
     },
-    migrar: async () => {},
+    migrar: async (uri) => {
+      migradas.push(uri);
+    },
     tty: opcoes.tty ?? true,
     emailInformado: opcoes.email ?? null,
     orgInformada: opcoes.org ?? null,
@@ -129,6 +139,7 @@ function cenario(opcoes: {
   };
   return {
     deps,
+    migradas,
     posts,
     saida,
     argv,
@@ -332,7 +343,6 @@ describe("instalar o site do comprador", () => {
 
   it("não coloca o valor da variável na lista de argumentos", () => {
     expect(argumentosDaVariavel("SUPABASE_SECRET_KEY", true, "pessoa")).toEqual([
-      "vercel",
       "env",
       "add",
       "SUPABASE_SECRET_KEY",
@@ -345,6 +355,40 @@ describe("instalar o site do comprador", () => {
       "--non-interactive",
     ]);
     expect(corpoDoProjeto("ipd-notes-teste", "livre", SENHA).desired_instance_size).toBeUndefined();
+  });
+
+  it("não repete a palavra vercel nos argumentos: o programa já é ela", () => {
+    for (const lista of [argumentosDaVariavel("X", false, "p"), argumentosDoProjeto("n", "p"), argumentosDoLink("n", "p"), argumentosDoDeploy("p")]) {
+      expect(lista).not.toContain("vercel");
+    }
+  });
+
+  const POOLER = [
+    { database_type: "READ_REPLICA", db_host: "aws-9-sa-east-1.pooler.supabase.com" },
+    { database_type: "PRIMARY", db_host: "aws-1-sa-east-1.pooler.supabase.com", db_port: 6543, pool_mode: "transaction" },
+  ];
+
+  it("troca o endereço direto, só IPv6, pelo pooler em modo de sessão", () => {
+    const direta = urlDoBanco("abc123", "a/b@c:d");
+    expect(urlPeloPooler(POOLER, direta, "abc123")).toBe("postgresql://postgres.abc123:a%2Fb%40c%3Ad@aws-1-sa-east-1.pooler.supabase.com:5432/postgres");
+    expect(urlPeloPooler([{ database_type: "PRIMARY", db_host: "outro.exemplo.com" }], direta, "abc123")).toBeNull();
+    expect(urlPeloPooler({}, direta, "abc123")).toBeNull();
+    expect(urlPeloPooler(POOLER, "postgresql://u:s@meu-banco.exemplo.com/postgres", "abc123")).toBeNull();
+  });
+
+  it("cria as tabelas pelo pooler e guarda esse endereço no .env", async () => {
+    const c = cenario({ orgs: [{ id: "livre", name: "Pessoal", plan: "free" }], pooler: { status: 200, corpo: POOLER } });
+    await instalar(c.deps);
+    const esperada = `postgresql://postgres.abc123:${SENHA}@aws-1-sa-east-1.pooler.supabase.com:5432/postgres`;
+    expect(c.migradas).toEqual([esperada]);
+    expect(c.env()).toContain(esperada);
+    expect(c.saida.join("\n")).not.toContain(SENHA);
+  });
+
+  it("segue pelo endereço direto quando o pooler não responde", async () => {
+    const c = cenario({ orgs: [{ id: "livre", name: "Pessoal", plan: "free" }] });
+    await instalar(c.deps);
+    expect(c.migradas).toEqual([urlDoBanco("abc123", SENHA)]);
   });
 
   it("busca o plano quando a lista da organização não traz plan", async () => {

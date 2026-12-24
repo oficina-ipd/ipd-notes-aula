@@ -17,7 +17,7 @@ A pasta do projeto é: <caminho da pasta ipd-notes>
 O e-mail da minha conta Supabase é: <seu e-mail>
 
 1. Leia o AGENTS.md do projeto e siga as regras de instalação.
-2. Confira se a pasta veio de https://github.com/oficina-ipd/ipd-notes-aula e rode npm ci. Como baixei pelo GitHub, não há .zip para conferir.
+2. Confira de onde veio a pasta e rode npm ci. Se veio do GitHub, a origem é https://github.com/oficina-ipd/ipd-notes-aula. Se não há Git na pasta, ela veio do .zip da aula, que eu baixei na plataforma da comunidade: me peça para confirmar isso antes de seguir.
 3. Rode node scripts/abrir-terminal.mjs com --pasta e o caminho absoluto, e --email com o meu e-mail. Não rode npm run instalar você mesmo.
 4. Me avise para clicar em Permitir, se o Mac pedir, e em Autorizar no Supabase e na Vercel.
 

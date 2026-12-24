@@ -360,7 +360,9 @@ Stack: Next.js 15, React 19, TypeScript, TipTap, SQLite do Node (local), Supabas
 
 ## Limites conhecidos
 
-- **Sem internet, no modo online:** dá para ler a última cópia; o que for escrito só é salvo quando a conexão volta (não feche o app antes de aparecer "Salvo").
+- **Sem internet, no modo online:** dá para ler a última cópia. O texto escrito numa nota que já estava no aparelho sobe quando a conexão volta. Criar nota nova e gravar pelo microfone precisam de internet: sem ela, use o gravador do celular e envie depois.
+- **Sem nota compartilhada:** cada e-mail liberado só vê as próprias notas. Ainda não há gestor vendo as notas do time.
+- **Sem ligação automática agendada:** o app liga pelo `[[ ]]` e sugere quando você pede. Para rodar de tempos em tempos, use um agente com o [prompt 9](prompts/9-ligar-as-notas-sempre.md).
 - **Cópia sem internet é por conta e sai junto com você.** Ao sair da conta, o navegador apaga a cópia daquela conta. Alteração feita sem internet que ainda não subiu se perde, e o app avisa antes.
 - **Modo online e modo local não sincronizam entre si.** Para trocar, exporte de um e importe no outro.
 - **Imagens:** só imagens como anexo; PDF e outros arquivos ainda não.

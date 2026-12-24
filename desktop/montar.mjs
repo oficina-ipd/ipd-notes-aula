@@ -28,6 +28,7 @@ fs.writeFileSync(path.join(aqui, "padrao.json"), JSON.stringify(url ? { url } : 
 console.log(url ? `Endereço padrão: ${url}` : "Sem IPD_NOTES_URL: o app vai pedir o endereço na primeira vez.");
 
 const icone = path.join(raiz, "public/icones/icone-mac-1024.png");
+fs.mkdirSync(path.join(aqui, "build"), { recursive: true });
 fs.copyFileSync(path.join(raiz, "public/icones/icone-512.png"), path.join(aqui, "build/icon.png"));
 if (process.platform === "darwin") {
   const conjunto = path.join(os.tmpdir(), `ipd-notes-${Date.now()}.iconset`);

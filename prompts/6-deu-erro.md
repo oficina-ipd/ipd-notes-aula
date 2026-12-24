@@ -25,4 +25,7 @@ Se o erro foi no instalador online, não leia o Terminal: me peça só a última
 | Windows não acha o comando ou corta o caminho | Coloque o projeto numa pasta sem espaço, como `C:\ipd-notes` |
 | O código do primeiro acesso não chega | Ele só vai para o e-mail da conta Supabase. Veja também o spam |
 | O site ficou fora do ar depois de dias parado | O Supabase gratuito pausa depois de 1 semana sem uso. Reative no painel |
+| Convidei alguém e o código não chega | Configure um envio de e-mail próprio (SMTP) no Supabase. Sem ele, só a conta dona recebe |
+| O agente diz que abriu, mas nada aparece na minha tela | Ele pode estar rodando num servidor. Rode o prompt 1 num agente do seu computador |
+| O anotador não entra na chamada | Confira `RECALL_API_KEY` e a região. Enquanto isso, grave e envie o áudio |
 | Liguei a chave e a IA não responde | Na Vercel, publique de novo. No computador, feche e abra o app |

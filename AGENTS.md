@@ -14,6 +14,10 @@ Quando a pessoa entregar o `.zip` e disser para deixar o ipd-notes no ar, no Mac
 
 Quando a pessoa baixou o projeto com `git clone` do repositório oficial, não há `.zip` nem SHA-256: confira com `git remote get-url origin` se a origem é `oficina-ipd/ipd-notes-aula` e siga do `npm ci` em diante. Todas as outras regras continuam valendo. Os textos prontos ficam em `prompts/`.
 
+Quando a pessoa arrastou a pasta do `.zip` da aula (já aberta, sem `.git`, com `LEIA-ME-PRIMEIRO.md` ao lado), pergunte se ela baixou da plataforma da comunidade IA para Donos. Se sim, siga do `npm ci` em diante e diga que a origem foi confirmada por ela, não por um número. Se não, pare e use o `git clone` do repositório oficial.
+
+Confira onde você está rodando. Se for num servidor, o modo local abre lá, não na tela da pessoa: avise antes de instalar.
+
 Quem já digitou as chaves no `.env` pode usar `npm run preparar`. Nesse caso, confira só se o nome da variável existe, sem listar o valor. Não grave `IPD_NOTES_CONFIRMA_EMAIL`.
 
 O mapa de projetos dela, se existir, é o `casas.local.json` (veja `casas.local.example.json`). Não invente clientes.

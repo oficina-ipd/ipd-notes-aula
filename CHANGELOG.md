@@ -5,10 +5,11 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Adicionado
-- **Prompts prontos** em [`prompts/`](prompts/README.md): instalar, colocar online, ligar a IA, montar a primeira rede, conectar o agente e resolver erro.
+- **Prompts prontos** em [`prompts/`](prompts/README.md): instalar, colocar online, ligar a IA, montar a primeira rede, conectar o agente, resolver erro, trocar nome e cor, trazer notas antigas e ligar as notas de tempos em tempos.
 - **[IPD Notes do zero](docs/aula-do-zero.md)**, o roteiro da aula, e 18 notas de exemplo de uma empresa inventada em `exemplos/notas`.
 
 ### Corrigido
+- `npm run app` não falha mais numa cópia nova do projeto: a pasta `desktop/build` é criada sozinha.
 - `npm run local` não cai mais quando o computador não tem como abrir o navegador sozinho (Linux sem `xdg-open`). Ele mostra o endereço e continua ligado.
 - O passo manual do Supabase no README pedia só a primeira migration. Agora pede todas, na ordem.
 
